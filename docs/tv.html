@@ -39,6 +39,15 @@
     .go { background: var(--cyan); color: #001014; border: 0; border-radius: 999px; padding: 2vh 6vw;
       font-family: Rajdhani, sans-serif; font-weight: 700; font-size: clamp(22px, 3vw, 44px); letter-spacing: 0.1em; text-transform: uppercase; }
     #joinError { color: #fca5a5; min-height: 1.5em; font-size: clamp(16px, 1.8vw, 26px); }
+    /* What SnapWOD is and how to get it, for whoever is looking at an idle TV. */
+    #getApp { display: flex; align-items: center; gap: 2vw; text-align: left; max-width: min(92vw, 1000px);
+      padding: 1.6vh 2vw; background: var(--surface); border: 2px solid var(--line); border-radius: 2.4vh; }
+    #getQr { flex: 0 0 auto; width: 15vh; min-width: 96px; background: #fff; border-radius: 1vh; overflow: hidden; }
+    #getQr:empty { display: none; }
+    #getQr svg { display: block; width: 100%; height: auto; }
+    #getApp b { display: block; font-family: Rajdhani, sans-serif; font-size: clamp(20px, 2.4vw, 38px); text-transform: uppercase; line-height: 1.05; }
+    #getApp span { display: block; color: var(--muted); font-size: clamp(14px, 1.5vw, 24px); margin-top: 0.6vh; }
+    #getApp span i { font-style: normal; color: var(--cyan); font-weight: 600; }
 
     /* --- timer --- */
     #screen { flex: 1; display: none; flex-direction: row; padding: 3vh 4vw 2vh; position: relative; min-height: 0; }
@@ -174,6 +183,13 @@
     <input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code from the SnapWOD app" />
     <button class="go" id="goBtn">Show timer</button>
     <div id="joinError" role="alert"></div>
+    <div id="getApp">
+      <div id="getQr"></div>
+      <div>
+        <b>New to SnapWOD? It's free.</b>
+        <span>Snap the workout on the whiteboard and it becomes a timer, on your phone and on this screen. Scan to get the app, or go to <i>snapwod.co.uk</i></span>
+      </div>
+    </div>
   </section>
 
   <section id="screen" aria-live="off">
@@ -200,7 +216,7 @@
       </div>
       <div class="bottom">
         <div id="next"><small>Next</small><span id="nextText"></span></div>
-        <div class="brand"><img src="snapwod-logo.png" alt="" /><div><b>SnapWOD</b><br /><span id="codeLabel"></span></div></div>
+        <div class="brand"><img src="snapwod-logo.png" alt="" /><div><b>SnapWOD</b> · free timer app<br />snapwod.co.uk<span id="codeLabel"></span></div></div>
       </div>
     </div>
     <aside id="board" aria-label="Leaderboard">
@@ -220,11 +236,30 @@
     </div>
   </section>
   <div id="flash"></div>
+  <div id="scriptFail" role="alert" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:10; background:#040406; color:#fff; padding:8vh 8vw; text-align:center; font-size:28px; line-height:1.4;">
+    <b>This TV's browser can't run the SnapWOD timer.</b><br />
+    Try updating the TV's browser, or open <b>snapwod.co.uk/tv</b> on a laptop, tablet or streaming stick connected to the TV.
+  </div>
 
+  <script>
+    // ES5 on purpose: if the page script below can't run (a browser too old to parse it), say so
+    // instead of leaving a blank screen. The page script sets snapwodTvReady when it has started.
+    (function () {
+      function fail() {
+        if (window.snapwodTvReady) return;
+        var el = document.getElementById("scriptFail");
+        if (el) el.style.display = "block";
+      }
+      window.onerror = function () { fail(); };
+      window.addEventListener("load", function () { setTimeout(fail, 0); });
+    })();
+  </script>
   <script>
     // Public, read-only state for a big-screen code (server: routes/live.ts).
     const API = "https://vision-gate-984967184439.europe-west1.run.app/public/live/";
     const JOIN_URL = "https://snapwod.co.uk/join?c=";
+    // Sends a phone straight to its app store (get.html).
+    const GET_URL = "https://snapwod.co.uk/get?s=tv";
     const POLL_MS = 1500;
     const PAGE_MS = 6000;
     const FETCH_TIMEOUT_MS = 8000;
@@ -236,11 +271,39 @@
       transition: "#FF9F0A", countdown: "#FFD60A", complete: "#00E0FF",
     };
 
+    // Chromium 56 (2018 Tizen TVs) has no padStart; the clock needs it.
+    if (!String.prototype.padStart) {
+      String.prototype.padStart = function (len, fill) {
+        let s = String(this);
+        while (s.length < len) s = fill + s;
+        return s;
+      };
+    }
     const $ = (id) => document.getElementById(id);
-    let code = null, data = null, pollTimer = null, failures = 0;
+    // "Reconnecting…" once no poll has succeeded for this long (each can take up to 8 s to time out).
+    const RECONNECTING_AFTER_MS = 6000;
+    let code = null, data = null, pollTimer = null, lastPollOkAt = 0;
     let held = false, holdTimer = null; // final results kept on screen after the session ended
     // Converts phone ms -> this device's ms: phone->server skew (from the push) and server->here skew.
     let phoneToServer = 0, serverToLocal = 0;
+    // server->here samples from the last few polls; the one with the shortest round trip wins
+    // (same as addOffsetSample in the app's src/lib/classMath.ts).
+    const OFFSET_SAMPLES = 5;
+    let offsetSamples = [];
+    function addOffsetSample(sample) {
+      offsetSamples.push(sample);
+      if (offsetSamples.length > OFFSET_SAMPLES) offsetSamples.shift();
+      let best = offsetSamples[0];
+      for (let i = 1; i < offsetSamples.length; i++) if (offsetSamples[i].rtt < best.rtt) best = offsetSamples[i];
+      serverToLocal = best.serverToLocal;
+    }
+    // phone->server: what the server sends (the coach's phone measures it from its own round trips),
+    // else receivedAt - sentAt (an older server; that also counts the push's network latency).
+    function phoneToServerOf(body) {
+      if (typeof body.phoneToServer === "number" && isFinite(body.phoneToServer)) return body.phoneToServer;
+      if (body.state && typeof body.receivedAt === "number" && typeof body.state.sentAt === "number") return body.receivedAt - body.state.sentAt;
+      return null;
+    }
     let lastBlockKey = null, lastBeepSecond = null, soundOn = false, audio = null;
     // Set by renderTimer when the workout shows "Complete" (finished, or the last block ran out).
     let complete = false;
@@ -306,14 +369,24 @@
     });
 
     // ---------- full screen + keep the screen awake ----------
+    // No optional chaining / optional catch binding anywhere in this script: older smart-TV
+    // browsers (Chromium 56-79: Tizen before 2022, webOS before 22) can't parse them.
     $("fsBtn").addEventListener("click", () => {
       const el = document.documentElement;
-      if (document.fullscreenElement) document.exitFullscreen?.();
-      else (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document);
+      } else {
+        const enter = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (enter) enter.call(el);
+      }
     });
     let wakeLock = null;
     async function keepAwake() {
-      try { if ("wakeLock" in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request("screen"); wakeLock?.addEventListener?.("release", () => { wakeLock = null; }); } catch {}
+      try {
+        if ("wakeLock" in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request("screen");
+        if (wakeLock && wakeLock.addEventListener) wakeLock.addEventListener("release", () => { wakeLock = null; });
+      } catch (e) {}
     }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) keepAwake(); });
 
@@ -406,24 +479,38 @@
     const rowEls = new Map(); // athlete id -> row element on the live board
     let qrFor = null;
 
+    // qrcodejs builds the module matrix; we draw it as an SVG so it stays sharp at any size.
+    function qrSvg(text, label) {
+      const q = new QRCode(document.createElement("div"), { text, width: 64, height: 64, correctLevel: QRCode.CorrectLevel.M });
+      const m = q._oQRCode, n = m.getModuleCount(), quiet = 4;
+      let d = "";
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m.isDark(r, c)) d += "M" + (c + quiet) + " " + (r + quiet) + "h1v1h-1z";
+      const size = n + quiet * 2;
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size +
+        '" shape-rendering="crispEdges" role="img" aria-label="' + label + '"><path fill="#000" d="' + d + '"/></svg>';
+    }
+
     function drawQr() {
       if (!code || qrFor === code || typeof QRCode !== "function") return;
       const box = $("qr");
       box.textContent = "";
       qrFor = code;
       try {
-        // qrcodejs builds the module matrix; we draw it as an SVG so it stays sharp at any size.
-        const q = new QRCode(document.createElement("div"), { text: JOIN_URL + code, width: 64, height: 64, correctLevel: QRCode.CorrectLevel.M });
-        const m = q._oQRCode, n = m.getModuleCount(), quiet = 4;
-        let d = "";
-        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m.isDark(r, c)) d += "M" + (c + quiet) + " " + (r + quiet) + "h1v1h-1z";
-        const size = n + quiet * 2;
-        box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size +
-          '" shape-rendering="crispEdges" role="img" aria-label="QR code to join"><path fill="#000" d="' + d + '"/></svg>';
+        box.innerHTML = qrSvg(JOIN_URL + code, "QR code to join");
         remeasure(); // the card just got taller
       } catch (e) {
         box.textContent = "";
       }
+    }
+
+    // The "get the app" code on the code-entry screen. The QR library loads async, so retry until it is there.
+    let getQrTries = 0;
+    function drawGetQr() {
+      if (typeof QRCode !== "function") {
+        if (++getQrTries < 40) setTimeout(drawGetQr, 250);
+        return;
+      }
+      try { $("getQr").innerHTML = qrSvg(GET_URL, "QR code to get the SnapWOD app"); } catch (e) { $("getQr").textContent = ""; }
     }
 
     function makeRow() {
@@ -443,7 +530,8 @@
       // Gold/silver/bronze only once there is a score (everyone is tied at 1 before anyone logs).
       const cls = "row" + (rank >= 1 && rank <= 3 && score !== "—" ? " p" + rank : "");
       if (row.className !== cls) row.className = cls;
-      const [rk, nm, sc] = row.firstChild.children;
+      const cells = row.firstChild.children;
+      const rk = cells[0], nm = cells[1], sc = cells[2];
       if (rk.textContent !== String(rank || "")) rk.textContent = String(rank || "");
       if (nm.textContent !== String(e.name || "")) nm.textContent = String(e.name || "");
       if (sc.textContent !== score) sc.textContent = score;
@@ -573,10 +661,15 @@
       if (!data) return;
       renderTimer();
       renderBoard();
-      if (failures >= 4) setNext("Reconnecting…"); // after renderTimer, which sets #next every frame
+      // After renderTimer, which sets #next every frame.
+      if (code && !held && Date.now() - lastPollOkAt > RECONNECTING_AFTER_MS) setNext("Reconnecting…");
     }
 
-    function tick() { render(); requestAnimationFrame(() => setTimeout(tick, 100)); }
+    // Scheduled first, so one bad frame can't stop the clock for good.
+    function tick() {
+      requestAnimationFrame(() => setTimeout(tick, 100));
+      try { render(); } catch (e) { if (window.console) console.error(e); }
+    }
     // Re-measure how many rows fit after a resize (or the TV browser changing zoom).
     let resizeTimer = null;
     window.addEventListener("resize", () => {
@@ -586,8 +679,11 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure).catch(() => {});
 
     // ---------- polling ----------
+    // Bumped by join(): an answer (or the next poll) from before then belongs to another code.
+    let pollGen = 0;
     async function poll() {
       if (!code || held) return;
+      const gen = pollGen;
       const sent = Date.now();
       // A stalled request (flaky gym wifi) must not stop the polling: give up after 8 s.
       const ctrl = typeof AbortController === "function" ? new AbortController() : null;
@@ -595,18 +691,27 @@
       try {
         const res = await fetch(API + code, ctrl ? { cache: "no-store", signal: ctrl.signal } : { cache: "no-store" });
         const got = Date.now();
-        const body = await res.json().catch(() => ({}));
-        if (typeof body.serverNow === "number") serverToLocal = body.serverNow - (sent + got) / 2;
+        let body = await res.json().catch(() => ({}));
+        if (!body || typeof body !== "object") body = {};
+        if (typeof body.serverNow === "number") addOffsetSample({ serverToLocal: body.serverNow - (sent + got) / 2, rtt: got - sent });
+        if (gen !== pollGen) return; // another code was entered meanwhile
         if (res.status === 404) return mode === "results" ? holdResults() : ended();
-        if (!res.ok || !body || !("state" in body)) throw new Error(String(res.status)); // incl. a body cut off by the timeout
-        failures = 0;
-        if (body.state && typeof body.receivedAt === "number") phoneToServer = body.receivedAt - body.state.sentAt;
+        if (!res.ok || !("state" in body)) throw new Error(String(res.status)); // incl. a body cut off by the timeout
+        lastPollOkAt = Date.now();
+        // Answered from a staler server cache than the last poll: keep the newer timer state
+        // (receivedAt is server time, so it only goes up), take the rest.
+        if (data && typeof data.receivedAt === "number" && !(typeof body.receivedAt === "number" && body.receivedAt >= data.receivedAt)) {
+          body = Object.assign({}, body, { state: data.state, receivedAt: data.receivedAt, phoneToServer: data.phoneToServer });
+        }
+        const skew = phoneToServerOf(body);
+        if (skew !== null) phoneToServer = skew;
         data = body;
-      } catch {
-        failures += 1;
+      } catch (e) {
+        // Shown as "Reconnecting…" by render() once polls have failed for a while.
       } finally {
         clearTimeout(abortTimer);
-        if (code && !held) pollTimer = setTimeout(poll, POLL_MS);
+        // join() started a fresh loop if the code changed: don't run a second one.
+        if (gen === pollGen && code && !held) pollTimer = setTimeout(poll, POLL_MS);
       }
     }
 
@@ -614,13 +719,13 @@
     // (people come over to look), then go back to code entry.
     function holdResults() {
       held = true;
-      failures = 0;
       clearTimeout(pollTimer);
       holdTimer = setTimeout(ended, HOLD_RESULTS_MS);
     }
 
     function ended() {
       clearTimeout(pollTimer); clearTimeout(holdTimer);
+      pollGen += 1;
       held = false;
       const was = code;
       code = null; data = null;
@@ -639,9 +744,10 @@
     function join(raw) {
       const c = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (!CODE_RE.test(c)) { $("joinError").textContent = "Codes are 6 letters and numbers, shown in the app."; return; }
-      code = c; data = { state: null }; lastBlockKey = null; failures = 0;
+      code = c; data = { state: null }; lastBlockKey = null; lastPollOkAt = Date.now(); pollGen += 1;
+      phoneToServer = 0;
       held = false; clearTimeout(holdTimer);
-      $("codeLabel").textContent = "Code " + c;
+      $("codeLabel").textContent = " · Code " + c;
       $("jcCode").textContent = c;
       $("join").style.display = "none";
       $("screen").style.display = "flex";
@@ -656,7 +762,9 @@
     $("code").addEventListener("input", () => { const v = $("code").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); $("code").value = v; if (v.length === 6) join(v); });
 
     const initial = new URLSearchParams(location.search).get("c");
+    window.snapwodTvReady = true;
     if (initial) join(initial); else showJoin("");
+    drawGetQr();
     tick();
   </script>
 </body>

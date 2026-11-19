@@ -16,122 +16,291 @@
   </head>
   <body>
     <h1>SnapWOD Privacy Policy</h1>
-    <p class="muted"><strong>Effective date:</strong> 2025-11-13</p>
+    <p class="muted"><strong>Effective date:</strong> 2026-11-19</p>
 
     <h2>Overview</h2>
     <p>
-      SnapWOD helps you scan and manage workouts. We respect your privacy and
-      collect only what is needed to operate the app and provide premium features.
-      This policy describes what we collect, how we use it, and your choices.
+      SnapWOD is a workout timer app for iPhone and Android. It turns a photo or the text of a workout
+      into a timer, runs the timer on your phone, watch or a gym TV, and lets you save and share workouts.
+      This policy explains what personal data SnapWOD uses, why, who else handles it, how long it is kept
+      and the rights you have under UK data protection law (the UK GDPR and the Data Protection Act 2018).
     </p>
 
-    <h2>Information We Collect</h2>
+    <h2>Who we are</h2>
+    <p>
+      SnapWOD is run by Robert Dixon, an independent developer in the United Kingdom, who is the
+      controller of the personal data described here. In this policy &ldquo;we&rdquo; and &ldquo;us&rdquo;
+      mean SnapWOD. Contact: <a href="mailto:admin@snapwod.co.uk">admin@snapwod.co.uk</a>.
+    </p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Timers, your workout library and your settings live on your phone.</li>
+      <li>When you use a smart read, your photo or text goes to our server to be read. The photo is not stored.</li>
+      <li>We store on our servers: your account, how many smart reads you have used this month, workouts you back up to the cloud (Premium), workouts you share by link, and live class sessions.</li>
+      <li>We collect usage statistics and crash reports to fix and improve the app. You can turn this off on the Account tab.</li>
+      <li>We don&rsquo;t show ads, don&rsquo;t sell your data, and don&rsquo;t track you across other apps or websites.</li>
+    </ul>
+
+    <h2>What we collect and why</h2>
     <ul>
       <li>
-        <strong>Account information:</strong> When you sign in (for example with email or Google), we receive your Firebase User ID (UID) and email address.
+        <strong>Your account.</strong> When you first open the app, SnapWOD creates a guest account for you
+        with Firebase Authentication: a random user ID with no name or email. If you sign in with email, Google
+        or Apple, we also receive your email address (with Apple this may be a private relay address) and any
+        name the sign-in provider shares. We keep a profile record with your user ID, email address, plan
+        (free or Premium), Premium expiry date and when the record was created.
+        <em>Why:</em> to give you an account, keep your Premium status and saved workouts across devices,
+        and let you reset your password.
       </li>
       <li>
-        <strong>Purchases &amp; subscriptions:</strong> We receive subscription status and related metadata from RevenueCat. We do not store full payment details.
+        <strong>Photos you scan.</strong> You choose a photo by taking one or picking a screenshot. In
+        <em>Device mode</em> the text is read on your phone and the photo is not sent anywhere. In
+        <em>Smart mode</em> the app shrinks the photo and sends it to our server, which passes it to Google
+        Cloud Vision to read the text. Only the text that Google reads is then sent to OpenAI to work out the
+        structure of the workout (parts, rounds, times and rest); the image itself is never sent to OpenAI.
+        <em>Why:</em> to turn your workout into a timer.
       </li>
       <li>
-        <strong>Usage metrics:</strong> We count OCR and AI extraction requests and basic service usage to enforce free-tier limits and improve reliability.
+        <strong>Text you paste.</strong> With <em>Smart read</em> switched on, the workout text you paste or
+        type is sent to our server and on to OpenAI for the same purpose (up to 2,000 characters). With it
+        switched off, the text is read on your phone and not sent anywhere.
       </li>
       <li>
-        <strong>Content you submit:</strong> Images you send for OCR are transmitted to our server and processed by Google Cloud Vision to return text. If you opt to use AI plan extraction, the extracted workout text (not the image) may be sent to our AI provider to structure it into a timer plan.
+        <strong>Smart read usage.</strong> We keep a count of the smart reads you use each calendar month,
+        and an overall daily count of free reads that is not linked to anyone. <em>Why:</em> to apply the free
+        and Premium monthly allowances and to protect the service from abuse.
       </li>
       <li>
-        <strong>Device &amp; logs:</strong> Basic diagnostic logs (e.g., timestamps, request identifiers, status codes, error traces). In some cases we may log short, truncated previews of submitted text to help debug failures; we minimize this and avoid logging image content.
+        <strong>Workouts you back up (Premium).</strong> Premium members can keep up to 30 saved workouts in
+        the cloud. We store each workout&rsquo;s name, its timer details (parts, times and movement
+        descriptions) and, where included, its text, linked to your user ID. <em>Why:</em> so your library
+        is backed up and available on your other devices.
+      </li>
+      <li>
+        <strong>Workouts you share.</strong> When you share a workout by link or QR code (free for everyone),
+        we store its name and timer details, linked to your user ID. <strong>Anyone who has the link can open
+        that workout</strong>, in the app or on our website. Don&rsquo;t put personal information in a workout
+        name if you plan to share it. <em>Why:</em> so the people you share it with can run the same timer.
+      </li>
+      <li>
+        <strong>Gym TV and class leaderboard.</strong> When you show your timer on a TV, we store a six-character
+        session code, your user ID and the current timer (workout name, the part being run and its times).
+        When someone joins a class, we store the display name they type (up to 24 characters), their score
+        (rounds and reps or finish time) and when they joined, linked to their user ID.
+        <strong>The names and scores are shown on the TV page, which anyone with the session code can open
+        in a web browser</strong>, and to everyone else in the class in the app. Use a first name or nickname
+        if you prefer. The coach running the session can remove anyone from the list.
+        <em>Why:</em> to run the class timer and leaderboard you asked for.
+      </li>
+      <li>
+        <strong>Purchases.</strong> Subscriptions are bought through the Apple App Store or Google Play and
+        managed by RevenueCat. RevenueCat receives your SnapWOD user ID (so Premium follows your account)
+        and your purchase details from the store, and tells our server whether you have Premium. We never
+        see your card or payment details. <em>Why:</em> to provide the Premium subscription you bought.
+      </li>
+      <li>
+        <strong>Usage statistics.</strong> The app uses Google Analytics for Firebase to record what happens in
+        the app, such as which screen is open, whether a smart read worked, that a timer was started or
+        finished and its format (for example EMOM or AMRAP), that a workout was saved or shared, and that the
+        Premium screen was shown or a purchase made. Firebase also records basic details such as app version,
+        device model, operating system, approximate country and a random app-installation ID. These records
+        contain no workout text, workout names, class names or session codes, and we don&rsquo;t attach your
+        account ID or email to them. <em>Why:</em> to understand which features are used and where people
+        get stuck, so we can improve SnapWOD.
+      </li>
+      <li>
+        <strong>Crash reports.</strong> If the app crashes or hits an unexpected error, Firebase Crashlytics
+        sends a report: the error and where in the code it happened, a few short notes about what the app was
+        doing, device model, operating system, app version and a random installation ID. <em>Why:</em> to find
+        and fix bugs.
+      </li>
+      <li>
+        <strong>Server logs and security.</strong> Our server keeps standard request logs (time, the address
+        requested, response status, your IP address and device/app type, and in some entries your user ID) and
+        error messages. The app also uses Firebase App Check, which asks Apple (App Attest/DeviceCheck) or
+        Google (Play Integrity) to confirm requests come from the genuine SnapWOD app. <em>Why:</em> to keep the
+        service secure and working, prevent abuse and fix problems. We don&rsquo;t log your photos, and we keep
+        logging of workout text switched off in normal operation.
+      </li>
+      <li>
+        <strong>Voice commands.</strong> Voice control is off until you switch it on. When it&rsquo;s on, the
+        app listens for a few command words (&ldquo;pause&rdquo;, &ldquo;go&rdquo;, &ldquo;next&rdquo;,
+        &ldquo;round&rdquo;, &ldquo;time&rdquo;) while a timer is on screen. Speech is recognised by your
+        phone&rsquo;s own speech service: on the device where your phone supports it, otherwise by
+        Apple&rsquo;s or Google&rsquo;s speech recognition service under their own privacy terms. SnapWOD does
+        not send audio or transcripts to our servers and does not store them.
       </li>
     </ul>
 
-    <h2>How We Use Information</h2>
+    <h2>Permissions the app asks for</h2>
     <ul>
-      <li>Authenticate users and maintain accounts.</li>
-      <li>Provide premium features and verify entitlements.</li>
-      <li>Process images via Google Cloud Vision to extract text.</li>
-      <li>Operate, secure, and improve the app and backend services.</li>
-      <li>Enforce fair-use limits for free tiers.</li>
-      <li>Optionally structure extracted workout text into a timer plan via our AI provider when enabled.</li>
+      <li><strong>Camera:</strong> to take a photo of a workout. Only used when you tap Take Photo.</li>
+      <li><strong>Photos:</strong> to pick a screenshot. The app only receives the image you choose (on Android it uses the system photo picker).</li>
+      <li><strong>Microphone and speech recognition:</strong> only for voice commands, and only asked for when you turn them on.</li>
+      <li><strong>Notifications:</strong> to show the running timer on your lock screen and in notifications.</li>
+    </ul>
+    <p>You can change these at any time in your phone&rsquo;s settings.</p>
+
+    <h2>Stored on your phone</h2>
+    <p>
+      Your workout library, settings, the workout on the timer, and the name you last used to join a class are
+      stored on your phone. If you use a watch, timer details are passed to it directly from your phone. This
+      data stays on your device (unless you back workouts up with Premium or share them) and is removed when
+      you uninstall the app.
+    </p>
+
+    <h2>Our legal bases</h2>
+    <ul>
+      <li>
+        <strong>Contract</strong> (providing the service you asked for): your account, smart reads, usage
+        allowances, Premium purchases, cloud backups, shared links, and Gym TV and class sessions.
+      </li>
+      <li>
+        <strong>Legitimate interests</strong> in running a secure, reliable app: server logs, App Check,
+        rate limits, and crash reports.
+      </li>
+      <li>
+        <strong>Legitimate interests</strong> in understanding how the app is used so we can improve it:
+        usage statistics. We collect only limited, pseudonymous data for this, and you can switch it off at
+        any time (see below).
+      </li>
+      <li>
+        <strong>Legal obligation:</strong> where we must keep or disclose information by law.
+      </li>
     </ul>
 
-    <h2>Sharing with Service Providers</h2>
-    <ul>
-      <li><strong>Firebase (Google):</strong> Authentication and Firestore data storage.</li>
-      <li><strong>Google Cloud Vision:</strong> OCR of images you submit.</li>
-      <li><strong>RevenueCat:</strong> Subscription management and entitlement status.</li>
-      <li><strong>OpenAI:</strong> When AI plan extraction is enabled, we send extracted workout text (no images) to OpenAI to convert it into a structured timer plan.</li>
-    </ul>
-    <p>We do not sell your personal data.</p>
+    <h2>Turning off usage statistics and crash reports</h2>
+    <p>
+      Open the <strong>Account</strong> tab and switch off <strong>Share anonymous usage and crash data</strong>.
+      The app then stops sending usage statistics and crash reports from that device. You can switch it back on
+      at any time. Turning it off doesn&rsquo;t affect any other feature.
+    </p>
 
-    <h2>Data Retention</h2>
+    <h2>Who handles your data for us</h2>
+    <p>We use these service providers, who process data on our behalf under their data processing terms:</p>
     <ul>
-      <li><strong>Account and subscription records:</strong> Retained while your account exists.</li>
-      <li><strong>Usage counters:</strong> Retained for monthly quota tracking and audits.</li>
-      <li><strong>Images:</strong> Transmitted for processing and not stored long-term beyond what is necessary to fulfill the request and operate logs.</li>
-      <li><strong>Logs:</strong> Retained for a limited period to operate, secure, and troubleshoot the service, then deleted or aggregated.</li>
+      <li><strong>Google Cloud and Firebase (Google):</strong> our server (Cloud Run), database (Firestore), sign-in (Firebase Authentication), App Check, usage statistics (Google Analytics for Firebase), crash reports (Crashlytics) and logs.</li>
+      <li><strong>Google Cloud Vision:</strong> reads the text in photos you send with Smart mode.</li>
+      <li><strong>OpenAI:</strong> receives workout text (never photos) to work out the structure of the timer.</li>
+      <li><strong>RevenueCat:</strong> manages subscriptions and tells us whether you have Premium.</li>
+      <li><strong>Apple and Google:</strong> handle App Store and Google Play purchases, sign in with Apple and Google, device checks for App Check, and on-device or online speech recognition for voice commands, under their own terms and privacy policies.</li>
     </ul>
+    <p>
+      People you share a workout link or class code with can see the workout or class details described above.
+      We may also disclose data if the law requires it. We do not sell your personal data, and we don&rsquo;t
+      use it for advertising. The app does not collect your phone&rsquo;s advertising identifier.
+    </p>
+
+    <h2>Where your data is processed</h2>
+    <p>
+      Our server runs in Google Cloud&rsquo;s Belgium region (europe-west1), and our database is stored in
+      Google&rsquo;s European multi-region (Belgium and the Netherlands). The UK recognises the EU as giving
+      adequate protection for personal data.
+    </p>
+    <p>
+      Some providers process data outside the UK and EU, mainly in the United States: OpenAI, RevenueCat, and
+      parts of Google&rsquo;s services (including Cloud Vision, Firebase Authentication, Analytics and
+      Crashlytics). Where this happens the transfer is protected by the UK&ndash;US Data Bridge (for providers
+      certified under it) or by the UK International Data Transfer Addendum to the standard contractual clauses
+      in the provider&rsquo;s data processing terms.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <ul>
+      <li><strong>Photos:</strong> not stored. A photo is held in our server&rsquo;s memory only while it is read. To avoid charging you twice for the same photo or text, the result (the text read and the timer, not the photo) is kept in the server&rsquo;s memory for 2 minutes, then discarded. Under Google&rsquo;s terms, Cloud Vision does not keep images it reads.</li>
+      <li><strong>Workout text sent to OpenAI:</strong> not stored by us beyond the 2-minute memory cache above. Under OpenAI&rsquo;s API terms, it does not use this data to train its models and may keep it for up to 30 days to detect abuse, then deletes it.</li>
+      <li><strong>Account and profile:</strong> until you delete your account.</li>
+      <li><strong>Smart read counts:</strong> one count per month, kept until you delete your account.</li>
+      <li><strong>Cloud-saved workouts (Premium):</strong> until you delete them in the app or delete your account.</li>
+      <li><strong>Shared workout links:</strong> until you delete your account or ask us to remove a link. Until then, anyone with the link can open the workout.</li>
+      <li><strong>Class names and scores:</strong> deleted when the coach stops the session, when you leave the class, or when the coach removes you. Sessions expire 12 hours after they start; any names still left are then deleted automatically, normally within a day.</li>
+      <li><strong>Gym TV session record:</strong> the timer shown is cleared when the coach stops the session. A small record of the session code and the coach&rsquo;s user ID can remain until the code is reused; we will delete it on request.</li>
+      <li><strong>Server logs:</strong> 30 days.</li>
+      <li><strong>Usage statistics:</strong> kept by Google for the retention period set in our Firebase project, at most 14 months.</li>
+      <li><strong>Crash reports:</strong> kept by Firebase Crashlytics for 90 days.</li>
+      <li><strong>Purchase records:</strong> kept by RevenueCat, Apple and Google as their own records require, including for tax and accounting.</li>
+      <li><strong>Data on your phone:</strong> until you delete it or uninstall the app.</li>
+    </ul>
+
+    <h2>Deleting your account</h2>
+    <ul>
+      <li>
+        <strong>In the app:</strong> open the <strong>Account</strong> tab and tap <strong>Delete Account</strong>.
+        This deletes your sign-in account, your profile (including your email address), your smart read counts,
+        and all your cloud-saved and shared workouts. Shared links stop working straight away.
+      </li>
+      <li>
+        <strong>Subscriptions:</strong> deleting your account doesn&rsquo;t cancel a subscription. Cancel it in
+        your App Store or Google Play subscription settings.
+      </li>
+      <li>
+        <strong>Guest users:</strong> in-app deletion needs a signed-in account. If you used SnapWOD as a guest
+        and want a shared link or other data removed, email us with the link or details and we will delete it.
+      </li>
+      <li>
+        <strong>By email:</strong> you can also email <a href="mailto:admin@snapwod.co.uk">admin@snapwod.co.uk</a>
+        from the address you use in the app, with a subject such as &ldquo;Delete my SnapWOD account&rdquo;.
+        You can also ask us to delete particular data (for example one shared link) while keeping your account.
+      </li>
+      <li>
+        <strong>What may remain:</strong> server logs until they expire after 30 days, usage statistics and crash
+        reports (which are not linked to your account) until they expire, and purchase records that RevenueCat,
+        Apple or Google must keep.
+      </li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>Under UK data protection law you have the right to:</p>
+    <ul>
+      <li>ask for a copy of the personal data we hold about you;</li>
+      <li>ask us to correct data that is wrong;</li>
+      <li>ask us to delete your data;</li>
+      <li>ask us to restrict how we use your data;</li>
+      <li>object to our use of your data based on legitimate interests, including usage statistics (which you can also switch off yourself, see above);</li>
+      <li>ask for data you gave us in a portable format.</li>
+    </ul>
+    <p>
+      To use any of these rights, email <a href="mailto:admin@snapwod.co.uk">admin@snapwod.co.uk</a>. It&rsquo;s
+      free, and we will reply within one month. We may need to check it&rsquo;s you, for example by asking you
+      to write from the email address on your account. SnapWOD does not make decisions about you with legal or
+      similarly significant effects based solely on automated processing.
+    </p>
+
+    <h2>Complaints</h2>
+    <p>
+      If you are unhappy with how we handle your data, please contact us first so we can try to put it right.
+      You also have the right to complain to the Information Commissioner&rsquo;s Office (ICO), the UK data
+      protection regulator: <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>,
+      or call 0303 123 1113.
+    </p>
 
     <h2>Security</h2>
     <p>
-      All data is transmitted over HTTPS/TLS. Provider systems (Firebase/Google Cloud,
-      RevenueCat, and OpenAI) use encryption at rest. We use access controls and
-      least-privilege credentials for backend services. We do not implement
-      end-to-end encryption for user-submitted images or text; data is protected in
-      transit and at rest by our infrastructure and service providers.
+      All data is sent over encrypted connections (HTTPS/TLS), and our providers encrypt stored data. The app
+      never reads or writes the database directly: everything goes through our server, which checks your
+      sign-in and App Check before acting. We limit who and what can access the data. No system is perfectly
+      secure, but we work to protect your data and will act promptly if something goes wrong.
     </p>
 
-    <h2>Account &amp; Data Deletion</h2>
+    <h2>Our website</h2>
     <p>
-      You can request deletion of your account and associated data at any time.
-    </p>
-    <ul>
-      <li>
-        <strong>How to request deletion:</strong> You can delete your account directly from within the app
-        by using the &ldquo;Delete Account&rdquo; option on the Account tab. You can also email us at
-        <a href="mailto:admin@snapwod.co.uk">admin@snapwod.co.uk</a>
-        from the same email address you use in the app, with a clear subject such as
-        &ldquo;Delete my SnapWOD account&rdquo; and, if possible, your approximate last sign-in date.
-      </li>
-      <li>
-        <strong>What we delete:</strong> We will delete or anonymize your Firebase authentication record,
-        stored email address, subscription and entitlement records, and per-user usage counters that are
-        linked to your account.
-      </li>
-      <li>
-        <strong>Local app data:</strong> Saved workouts and preferences stored locally on your device are
-        removed when you uninstall the app. We do not store your workout library on our servers.
-      </li>
-      <li>
-        <strong>What we may retain:</strong> We may keep limited information that we are required to retain
-        for legal, accounting, fraud prevention, or security purposes (for example, aggregated usage metrics
-        or payment processor records). Where retained, this data is minimized and kept only for as long as necessary,
-        then deleted or anonymized.
-      </li>
-      <li>
-        <strong>Delete some data but keep your account:</strong> If you want us to delete certain data
-        (for example, usage logs associated with your account) while keeping your account active,
-        contact us at the same email address and tell us what you would like removed.
-      </li>
-    </ul>
-
-    <h2>Your Choices &amp; Rights</h2>
-    <ul>
-      <li>You may sign out at any time.</li>
-      <li>You can request account or data deletion as described above.</li>
-      <li>You can choose not to use AI plan extraction; OCR-only functionality will remain available subject to your plan.</li>
-    </ul>
-
-    <h2>Children&rsquo;s Privacy</h2>
-    <p>The app is not directed to children under 13.</p>
-
-    <h2>International Transfers</h2>
-    <p>
-      Data may be processed on servers located in the United States and other regions where our providers operate.
+      snapwod.co.uk is hosted on GitHub Pages and loads fonts from Google Fonts, so GitHub and Google receive
+      your IP address when you visit. The site does not set cookies or use analytics. The TV and shared workout
+      pages fetch the timer, class or workout from our server as described above.
     </p>
 
-    <h2>Changes to This Policy</h2>
+    <h2>Children&rsquo;s privacy</h2>
     <p>
-      We may update this policy from time to time. We will post any changes on this page with an updated effective date.
+      SnapWOD is not directed to children under 13, and we don&rsquo;t knowingly collect personal data from
+      them. If you believe a child under 13 has given us personal data, contact us and we will delete it.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      We may update this policy when the app or the law changes. We will post the new version on this page with
+      a new effective date. If a change significantly affects how we use your data, we will also let you know
+      in the app or through the app store listing.
     </p>
 
     <h2>Contact</h2>

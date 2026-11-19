@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="YK052qNSVc8M9sN6O6UcoAfXOrZDcSHgDuAlzoINbG4" />
   <title>SnapWOD – Whiteboard WOD Timer for CrossFit & HYROX Training</title>
-  <meta name="description" content="Snap the whiteboard, start the clock. SnapWOD turns any written workout into a timer: EMOM, AMRAP, For Time, intervals, Tabata and multi-part sessions with rest built in. Free on iPhone and Android." />
+  <meta name="description" content="Snap the whiteboard, start the clock. SnapWOD turns any written workout into a timer on your phone or the gym TV: EMOM, AMRAP, For Time, intervals, Tabata and multi-part sessions. Free on iPhone and Android." />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#040406" />
   <link rel="canonical" href="https://snapwod.co.uk/" />
@@ -34,8 +34,7 @@
     "image": "https://snapwod.co.uk/snapwod-logo.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
     "author": { "@type": "Person", "name": "Robert Dixon" },
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "ratingCount": "2" },
-    "softwareVersion": "2.0",
+    "softwareVersion": "3.2",
     "downloadUrl": [
       "https://apps.apple.com/us/app/snapwod/id6755497026",
       "https://play.google.com/store/apps/details?id=com.anonymous.wodbrain"
@@ -125,8 +124,8 @@
     }
     .btn:hover { filter: brightness(1.08); }
     @media (min-width: 860px) { .nav-links { display: flex; } }
-    /* Room for the Timer link on narrower desktops. */
-    @media (min-width: 860px) and (max-width: 1000px) { .nav-links { gap: 18px; font-size: 14px; } }
+    /* Room for the Gym TV and Timer links on narrower desktops. */
+    @media (min-width: 860px) and (max-width: 1080px) { .nav-links { gap: 14px; font-size: 14px; } }
 
     /* Hero */
     .hero { position: relative; padding: 56px 0 40px; }
@@ -237,6 +236,43 @@
     }
     .watch img { border-radius: 50%; width: 100%; height: 100%; }
 
+    /* Gym TV: a drawn TV running the big-screen page (snapwod.co.uk/tv) */
+    .tv-art { max-width: 560px; width: 100%; margin: 0 auto; }
+    .tv {
+      container-type: inline-size; aspect-ratio: 16 / 9; display: flex; gap: 3%; padding: 4% 4.5%;
+      background: var(--bg); border: 10px solid #1b1b21; border-radius: 16px;
+      box-shadow: 0 0 80px rgba(48, 209, 88, 0.22), 0 30px 70px rgba(0, 0, 0, 0.6);
+      font-family: Rajdhani, Inter, sans-serif; font-weight: 700; line-height: 1; text-transform: uppercase;
+    }
+    .tv-stand { width: 26%; height: 10px; margin: 0 auto; background: #1b1b21; border-radius: 0 0 10px 10px; }
+    .tv-main { flex: 1 1 58%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .tv-name { align-self: flex-start; color: var(--muted); font-size: 3.4cqw; }
+    .tv-phase { color: var(--green); font-size: 5.4cqw; letter-spacing: 0.08em; margin-top: 3cqw; }
+    .tv-phase::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--green); margin-right: 0.35em; vertical-align: 0.1em; }
+    .tv-title { font-size: 4.2cqw; font-weight: 600; text-transform: none; margin-top: 1cqw; }
+    .tv-clock { font-size: 21cqw; font-variant-numeric: tabular-nums; line-height: 0.95; }
+    .tv-bar { width: 88%; height: 1.2cqw; border-radius: 99px; background: #1e1e26; overflow: hidden; }
+    .tv-bar i { display: block; width: 30%; height: 100%; background: var(--green); border-radius: 99px; }
+    .tv-next {
+      align-self: flex-start; margin-top: 3cqw; padding: 1.2cqw 2cqw; font-size: 2.8cqw; font-weight: 600; text-transform: none; text-align: left;
+      background: var(--surface); border: 1px solid var(--line); border-left: 0.9cqw solid var(--green); border-radius: 1.6cqw;
+    }
+    .tv-next small { display: block; color: var(--muted); font-size: 0.55em; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3em; }
+    .tv-board { flex: 1 1 39%; min-width: 0; display: flex; flex-direction: column; gap: 1.2cqw; padding: 2.4cqw 1.8cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 2.4cqw; }
+    .tv-board h4 { margin: 0 0 0.6cqw; font-size: 3.4cqw; letter-spacing: 0.05em; }
+    .tv-row { display: flex; align-items: center; gap: 1.4cqw; padding: 1cqw 1.4cqw; border-radius: 1.4cqw; background: var(--surface-2); border: 1px solid transparent; font-size: 2.9cqw; }
+    .tv-row b { flex: none; width: 4.4cqw; height: 4.4cqw; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--line); color: var(--muted); font-size: 2.6cqw; }
+    .tv-row span { flex: 1; min-width: 0; font-family: Inter, sans-serif; font-weight: 600; text-transform: none; text-align: left; }
+    .tv-row em { font-style: normal; font-size: 3.6cqw; font-variant-numeric: tabular-nums; }
+    .tv-row.p1 { border-color: rgba(255, 214, 10, 0.55); background: rgba(255, 214, 10, 0.09); }
+    .tv-row.p1 b { background: #ffd60a; color: #1a1400; }
+    .tv-row.p2 { border-color: rgba(212, 212, 216, 0.4); background: rgba(212, 212, 216, 0.07); }
+    .tv-row.p2 b { background: #d4d4d8; color: #111; }
+    .tv-row.p3 { border-color: rgba(224, 145, 90, 0.45); background: rgba(224, 145, 90, 0.08); }
+    .tv-row.p3 b { background: #e0915a; color: #1a0d00; }
+    .feature .note { font-size: 15px; margin: 18px 0 0; }
+    .feature .note a, .card p a, details p a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
     /* Who it's for */
     .cards { display: grid; gap: 18px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
@@ -290,6 +326,7 @@
       <nav class="nav-links">
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
+        <a href="#tv">Gym TV</a>
         <a href="#pricing">Free &amp; Premium</a>
         <a href="#faq">FAQ</a>
         <a href="workouts/">Workout library</a>
@@ -385,7 +422,42 @@
           </div>
         </div>
 
-        <div class="feature flip">
+        <div class="feature flip" id="tv">
+          <div class="copy">
+            <span class="eyebrow green">Coaches &amp; classes</span>
+            <h2 class="display">On the <span class="green">gym TV</span></h2>
+            <p>Run the whole class from your phone. Any TV with a web browser becomes the wall clock: no extra hardware, no casting.</p>
+            <ul class="ticks" style="--tick: var(--green)">
+              <li>Open snapwod.co.uk/tv on the TV and type the six-letter code from your phone</li>
+              <li>The TV shows the clock, the movements for the current part, the round and what's next</li>
+              <li>Start, pause and skip on your phone and the TV follows</li>
+              <li>Class leaderboard: members scan the QR code on the TV and tap in their rounds</li>
+            </ul>
+            <p class="note">Free for every gym. Coaches running SnapWOD on the TV get Premium free: email <a href="mailto:admin@snapwod.co.uk">admin@snapwod.co.uk</a>. Weighing it up against a wall clock? <a href="smartwod-alternative">See the comparison</a>.</p>
+          </div>
+          <div class="tv-art" role="img" aria-label="A gym TV showing the SnapWOD timer at 0:42 on 12 burpees, with a class leaderboard beside it">
+            <div class="tv" aria-hidden="true">
+              <div class="tv-main">
+                <div class="tv-name">Tuesday WOD</div>
+                <div class="tv-phase">Work</div>
+                <div class="tv-title">12 Burpees</div>
+                <div class="tv-clock">0:42</div>
+                <div class="tv-bar"><i></i></div>
+                <div class="tv-next"><small>Next</small>15/12 Cal Row</div>
+              </div>
+              <div class="tv-board">
+                <h4>Leaderboard</h4>
+                <div class="tv-row p1"><b>1</b><span>Priya</span><em>6 + 4</em></div>
+                <div class="tv-row p2"><b>2</b><span>Sam</span><em>5 + 11</em></div>
+                <div class="tv-row p3"><b>3</b><span>Jo</span><em>5 + 2</em></div>
+                <div class="tv-row"><b>4</b><span>Alex</span><em>4 + 9</em></div>
+              </div>
+            </div>
+            <div class="tv-stand" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="feature">
           <div class="copy">
             <span class="eyebrow orange">Any format</span>
             <h2 class="display">Every format, <span class="orange">every part</span></h2>
@@ -403,7 +475,7 @@
           </div>
         </div>
 
-        <div class="feature">
+        <div class="feature flip">
           <div class="copy">
             <span class="eyebrow cyan">Library &amp; sharing</span>
             <h2 class="display">Save it. <span class="cyan">Share it.</span></h2>
@@ -420,7 +492,7 @@
           </div>
         </div>
 
-        <div class="feature flip">
+        <div class="feature">
           <div class="copy">
             <span class="eyebrow green">On your wrist</span>
             <h2 class="display">Keep your eyes <span class="green">on the work</span></h2>
@@ -428,7 +500,7 @@
             <ul class="ticks" style="--tick: var(--green)">
               <li>Apple Watch: follow the countdown in the Smart Stack</li>
               <li>iPhone: lock screen and Dynamic Island</li>
-              <li>Wear OS companion app coming soon</li>
+              <li>Wear OS: follow the timer, tap +1 Round, pause or skip from your watch</li>
             </ul>
           </div>
           <div class="watch-art" aria-hidden="true">
@@ -448,7 +520,7 @@
         <div class="cards">
           <div class="card"><h3>CrossFit-style training</h3><p>Turn the daily WOD into a timer without rewriting it. Strength sets, metcons and finishers in one flow.</p></div>
           <div class="card"><h3>HYROX-style sessions</h3><p>Runs, stations, intervals and race-prep circuits, with the rest worked out for you.</p></div>
-          <div class="card"><h3>Coaches &amp; classes</h3><p>Put the board on the clock in seconds, and share it so every athlete runs the same timer.</p></div>
+          <div class="card"><h3>Coaches &amp; classes</h3><p>Put the board on the clock in seconds, run it on the <a href="#tv">gym TV</a> from your phone, and share it so every athlete runs the same timer.</p></div>
         </div>
       </div>
     </section>
@@ -470,6 +542,7 @@
               <li>Free smart reads every month</li>
               <li>Save up to 3 workouts</li>
               <li>Share workouts with a link or QR code</li>
+              <li>Run the timer on the gym TV, with a class leaderboard</li>
             </ul>
           </div>
           <div class="plan premium">
@@ -510,6 +583,10 @@
           <details>
             <summary>Will the timer keep going when my phone locks?</summary>
             <p>Yes. The countdown keeps running on your lock screen with 3-2-1 beeps, and on iPhone it also shows in the Dynamic Island and on a paired Apple Watch.</p>
+          </details>
+          <details>
+            <summary>Can I show the timer on a gym TV?</summary>
+            <p>Yes, and it's free. Open <a href="tv">snapwod.co.uk/tv</a> in the TV's web browser, tap the TV button on a workout in the app and type the six-letter code. The TV shows the clock, the movements and what's next, and you start, pause and skip from your phone. The TV needs an internet connection.</p>
           </details>
           <details>
             <summary>Which devices are supported?</summary>

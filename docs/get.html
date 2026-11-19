@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#040406" />
+  <title>Get SnapWOD</title>
+  <meta property="og:title" content="Get SnapWOD: snap the whiteboard, start the clock" />
+  <meta property="og:description" content="The workout on the whiteboard becomes a timer, on your phone and on the gym TV. Free on iPhone and Android." />
+  <meta property="og:image" content="https://snapwod.co.uk/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="snapwod-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #040406; --surface: #111115; --line: #26262e; --text: #ffffff; --muted: #a1a1aa; --cyan: #00e0ff; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5;
+      background:
+        radial-gradient(70% 45% at 50% 0%, rgba(0, 224, 255, 0.14), transparent 70%),
+        radial-gradient(60% 40% at 50% 100%, rgba(48, 209, 88, 0.1), transparent 70%),
+        var(--bg);
+      display: flex; justify-content: center; align-items: center; padding: 28px 16px 40px;
+    }
+    a { color: inherit; text-decoration: none; }
+    main { width: 100%; max-width: 440px; text-align: center; }
+    .brand { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 22px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; outline: 1px solid var(--line); }
+    .brand span { font-family: Rajdhani, sans-serif; font-weight: 700; font-size: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 20px; box-shadow: 0 0 60px rgba(0, 224, 255, 0.08); }
+    h1 { font-family: Rajdhani, sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1; font-size: 36px; margin: 0 0 10px; }
+    h1 span { color: var(--cyan); }
+    p { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+    .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .badges img { height: 48px; width: auto; display: block; }
+    #status { font-size: 14px; margin: 16px 0 0; min-height: 21px; }
+    footer { margin-top: 22px; font-size: 13px; color: var(--muted); }
+    footer a { text-decoration: underline; }
+  </style>
+  <script>
+    // A short link for QR codes (the gym TV, posters): phones go straight to their app store.
+    const IOS_STORE_URL = "https://apps.apple.com/app/snapwod/id6755497026";
+    const ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=com.anonymous.wodbrain";
+    (function () {
+      const ua = navigator.userAgent || "";
+      // iPadOS reports a desktop Mac user agent; a Mac with a touch screen is an iPad.
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+      const isAndroid = /Android/i.test(ua);
+      const target = isIOS ? IOS_STORE_URL : isAndroid ? ANDROID_STORE_URL : null;
+      document.addEventListener("DOMContentLoaded", function () {
+        if (isIOS) document.getElementById("android-store").style.display = "none";
+        if (isAndroid) document.getElementById("ios-store").style.display = "none";
+        if (target) document.getElementById("status").textContent = "Opening the store…";
+      });
+      if (target) window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <a class="brand" href="./"><img src="snapwod-logo.png" alt="" /><span>SnapWOD</span></a>
+    <section class="card">
+      <h1>Get <span>SnapWOD</span></h1>
+      <p>The workout on the whiteboard becomes a timer, on your phone and on the gym TV. Free on iPhone and Android.</p>
+      <div class="badges">
+        <a id="ios-store" href="https://apps.apple.com/app/snapwod/id6755497026" rel="noopener"><img src="app-store-badge.svg" alt="Download on the App Store" /></a>
+        <a id="android-store" href="https://play.google.com/store/apps/details?id=com.anonymous.wodbrain" rel="noopener"><img src="google-play-badge.svg" alt="Get it on Google Play" /></a>
+      </div>
+      <p id="status"></p>
+    </section>
+    <footer><a href="./">What is SnapWOD?</a></footer>
+  </main>
+</body>
+</html>

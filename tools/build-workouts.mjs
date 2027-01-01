@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, statSync, readdirSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, OG_IMAGE, IOS_STORE_URL, ANDROID_STORE_URL, ANDROID_PACKAGE, esc, jsonLd, FONTS, BASE_CSS, header, footer } from "./site.mjs";
+import { SITE, OG_IMAGE, iosStoreUrl, androidStoreUrl, smartBanner, ANDROID_PACKAGE, esc, jsonLd, FONTS, BASE_CSS, header, footer } from "./site.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, "..");
@@ -177,8 +177,7 @@ const WORKOUT_CSS = `
 // Runs on the workout page. No auto-open: the app only opens when the button is tapped.
 const WORKOUT_JS = `
     (function () {
-      var IOS_STORE_URL = ${JSON.stringify(IOS_STORE_URL)};
-      var ANDROID_STORE_URL = ${JSON.stringify(ANDROID_STORE_URL)};
+      var ANDROID_STORE_URL = ${JSON.stringify(androidStoreUrl("workouts"))};
       var ANDROID_PACKAGE = ${JSON.stringify(ANDROID_PACKAGE)};
       var QR_SRC = ${JSON.stringify(QR_SRC)};
       var QR_SRI = ${JSON.stringify(QR_SRI)};
@@ -295,6 +294,7 @@ function workoutPage(w) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  ${smartBanner("workouts", `wodbrain://plan?d=${d}`)}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}" />
   <meta name="robots" content="index,follow" />
@@ -349,8 +349,8 @@ ${jsonLd(ld)}
           <p>Scan to open on your phone</p>
         </div>
         <div class="badges">
-          <a id="ios-store" href="${IOS_STORE_URL}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" /></a>
-          <a id="android-store" href="${ANDROID_STORE_URL}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" /></a>
+          <a id="ios-store" href="${esc(iosStoreUrl("workouts"))}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" /></a>
+          <a id="android-store" href="${esc(androidStoreUrl("workouts"))}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" /></a>
         </div>
         <p class="note">Needs the latest version of SnapWOD.</p>
       </div>
@@ -392,8 +392,8 @@ ${jsonLd(ld)}
       <h2 class="display">Snap the board. <span class="cyan">Start the clock.</span></h2>
       <p>SnapWOD turns any workout on the whiteboard into a timer: EMOM, AMRAP, For Time, intervals and multi-part sessions. Free on iPhone and Android.</p>
       <div class="badges">
-        <a href="${IOS_STORE_URL}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" loading="lazy" /></a>
-        <a href="${ANDROID_STORE_URL}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" loading="lazy" /></a>
+        <a href="${esc(iosStoreUrl("workouts"))}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" loading="lazy" /></a>
+        <a href="${esc(androidStoreUrl("workouts"))}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" loading="lazy" /></a>
       </div>
     </section>
   </main>
@@ -515,6 +515,7 @@ function indexPage() {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  ${smartBanner("workouts")}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}" />
   <meta name="robots" content="index,follow" />
@@ -569,8 +570,8 @@ ${jsonLd(ld)}
       <h2 class="display">Your gym's board, <span class="cyan">on the clock</span></h2>
       <p>Not on the list? Snap the whiteboard and SnapWOD builds the timer for you. Free on iPhone and Android.</p>
       <div class="badges">
-        <a href="${IOS_STORE_URL}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" loading="lazy" /></a>
-        <a href="${ANDROID_STORE_URL}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" loading="lazy" /></a>
+        <a href="${esc(iosStoreUrl("workouts"))}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" loading="lazy" /></a>
+        <a href="${esc(androidStoreUrl("workouts"))}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" loading="lazy" /></a>
       </div>
     </section>
   </main>

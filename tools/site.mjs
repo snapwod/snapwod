@@ -3,9 +3,42 @@
 
 export const SITE = "https://snapwod.co.uk/";
 export const OG_IMAGE = SITE + "og-image.png";
-export const IOS_STORE_URL = "https://apps.apple.com/us/app/snapwod/id6755497026";
-export const ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=com.anonymous.wodbrain";
+export const IOS_APP_ID = "6755497026";
 export const ANDROID_PACKAGE = "com.anonymous.wodbrain";
+
+/**
+ * App Store Connect -> Analytics -> Acquisition -> Campaigns -> create any campaign link: the number
+ * after "pt=". Apple ignores campaign names without it, so until it is set the App Store links stay
+ * plain. It is the same for every campaign. After setting it, run all four builders (see tag-links.mjs).
+ */
+export const APPLE_PROVIDER_TOKEN = "";
+
+// Store links tagged with the part of the site they're on ("workouts", "timer", "home"...), so the
+// stores' own reports show what brings installs. Per section, not per page: Apple hides a campaign
+// until it has five first-time downloads. Returned raw: use esc() inside HTML attributes.
+const appleCampaign = (campaign) => (APPLE_PROVIDER_TOKEN ? `pt=${APPLE_PROVIDER_TOKEN}&ct=web-${campaign}&mt=8` : "");
+
+/** No country in the path: Apple sends each visitor to their own store. */
+export const iosStoreUrl = (campaign) => {
+  const tags = appleCampaign(campaign);
+  return `https://apps.apple.com/app/snapwod/id${IOS_APP_ID}${tags ? `?${tags}` : ""}`;
+};
+
+/** utm_* is what Play Console reports on; referrer carries the same into the app's install data. */
+export const androidStoreUrl = (campaign) => {
+  const utm = `utm_source=snapwod.co.uk&utm_medium=web&utm_campaign=${campaign}`;
+  return `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}&${utm}&referrer=${encodeURIComponent(utm)}`;
+};
+
+/**
+ * Apple's banner at the top of the page in Safari on iPhone: "Open" with the app installed, "View"
+ * without. openUrl is what the app is opened with (must have no raw commas: they separate fields).
+ */
+export const smartBanner = (campaign, openUrl) => {
+  const tags = appleCampaign(campaign);
+  const content = [`app-id=${IOS_APP_ID}`, openUrl && `app-argument=${openUrl}`, tags && `affiliate-data=${tags}`].filter(Boolean);
+  return `<meta name="apple-itunes-app" content="${esc(content.join(", "))}" />`;
+};
 
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

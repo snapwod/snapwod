@@ -44,13 +44,16 @@
   <script>
     // A short link for QR codes (the gym TV, posters): phones go straight to their app store.
     const IOS_STORE_URL = "https://apps.apple.com/app/snapwod/id6755497026";
-    const ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=com.anonymous.wodbrain";
+    const ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=com.anonymous.wodbrain&utm_source=snapwod.co.uk&utm_medium=web&utm_campaign=get&referrer=utm_source%3Dsnapwod.co.uk%26utm_medium%3Dweb%26utm_campaign%3Dget";
     (function () {
       const ua = navigator.userAgent || "";
       // iPadOS reports a desktop Mac user agent; a Mac with a touch screen is an iPad.
       const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
       const isAndroid = /Android/i.test(ua);
-      const target = isIOS ? IOS_STORE_URL : isAndroid ? ANDROID_STORE_URL : null;
+      // ?s=tv (the QR code on the TV page) is reported as its own campaign.
+      const from = (new URLSearchParams(location.search).get("s") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 20);
+      const store = isIOS ? IOS_STORE_URL : isAndroid ? ANDROID_STORE_URL : null;
+      const target = store && from ? store.replace(/(utm_campaign(?:=|%3D)|ct=web-)get/g, "$1" + from) : store;
       document.addEventListener("DOMContentLoaded", function () {
         if (isIOS) document.getElementById("android-store").style.display = "none";
         if (isAndroid) document.getElementById("ios-store").style.display = "none";
@@ -68,7 +71,7 @@
       <p>The workout on the whiteboard becomes a timer, on your phone and on the gym TV. Free on iPhone and Android.</p>
       <div class="badges">
         <a id="ios-store" href="https://apps.apple.com/app/snapwod/id6755497026" rel="noopener"><img src="app-store-badge.svg" alt="Download on the App Store" /></a>
-        <a id="android-store" href="https://play.google.com/store/apps/details?id=com.anonymous.wodbrain" rel="noopener"><img src="google-play-badge.svg" alt="Get it on Google Play" /></a>
+        <a id="android-store" href="https://play.google.com/store/apps/details?id=com.anonymous.wodbrain&amp;utm_source=snapwod.co.uk&amp;utm_medium=web&amp;utm_campaign=get&amp;referrer=utm_source%3Dsnapwod.co.uk%26utm_medium%3Dweb%26utm_campaign%3Dget" rel="noopener"><img src="google-play-badge.svg" alt="Get it on Google Play" /></a>
       </div>
       <p id="status"></p>
     </section>

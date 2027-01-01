@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, OG_IMAGE, IOS_STORE_URL, ANDROID_STORE_URL, esc, jsonLd, FONTS, BASE_CSS, header, footer } from "./site.mjs";
+import { SITE, OG_IMAGE, iosStoreUrl, androidStoreUrl, smartBanner, esc, jsonLd, FONTS, BASE_CSS, header, footer } from "./site.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.join(here, "..", "docs");
@@ -69,8 +69,8 @@ const PAGE_CSS = `
     @media (min-width: 700px) { .board { grid-template-columns: 1fr 1fr; } }`;
 
 const badges = (lazy) => `<div class="badges">
-        <a href="${IOS_STORE_URL}" rel="noopener"><img src="app-store-badge.svg" alt="Download on the App Store" width="138" height="46"${lazy ? ' loading="lazy"' : ""} /></a>
-        <a href="${ANDROID_STORE_URL}" rel="noopener"><img src="google-play-badge.svg" alt="Get it on Google Play" width="155" height="46"${lazy ? ' loading="lazy"' : ""} /></a>
+        <a href="${esc(iosStoreUrl("guides"))}" rel="noopener"><img src="app-store-badge.svg" alt="Download on the App Store" width="138" height="46"${lazy ? ' loading="lazy"' : ""} /></a>
+        <a href="${esc(androidStoreUrl("guides"))}" rel="noopener"><img src="google-play-badge.svg" alt="Get it on Google Play" width="155" height="46"${lazy ? ' loading="lazy"' : ""} /></a>
       </div>`;
 
 /** FAQ entries are [question, answer HTML]; the structured data gets the answer as plain text. */
@@ -94,6 +94,7 @@ function page(p) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  ${smartBanner("guides")}
   <title>${esc(p.title)}</title>
   <meta name="description" content="${esc(p.description)}" />
   <meta name="robots" content="index,follow" />

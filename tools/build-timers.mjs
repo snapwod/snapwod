@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, OG_IMAGE, IOS_STORE_URL, ANDROID_STORE_URL, ANDROID_PACKAGE, esc, jsonLd, FONTS, BASE_CSS, header, footer } from "./site.mjs";
+import { SITE, OG_IMAGE, iosStoreUrl, androidStoreUrl, smartBanner, ANDROID_PACKAGE, esc, jsonLd, FONTS, BASE_CSS, header, footer } from "./site.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.join(here, "..", "docs");
@@ -246,8 +246,8 @@ function appBox(engine, p) {
         <p class="note" id="hint"></p>
         <p class="desk">On a computer? Get SnapWOD on your phone and open this page there to load the timer in the app.</p>
         <div class="badges">
-          <a id="ios-store" href="${IOS_STORE_URL}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" /></a>
-          <a id="android-store" href="${ANDROID_STORE_URL}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" /></a>
+          <a id="ios-store" href="${esc(iosStoreUrl("timer"))}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" /></a>
+          <a id="android-store" href="${esc(androidStoreUrl("timer"))}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" /></a>
         </div>
       </div>
       <h2 class="display" id="app-h">More in the free app</h2>
@@ -317,7 +317,7 @@ function page(engine, p, pages, workoutsBySlug, scriptVer) {
     restore: !!p.restore,
     short: p.short,
     androidPackage: ANDROID_PACKAGE,
-    androidStore: ANDROID_STORE_URL,
+    androidStore: androidStoreUrl("timer"),
   };
   const ld = {
     "@context": "https://schema.org",
@@ -354,6 +354,7 @@ function page(engine, p, pages, workoutsBySlug, scriptVer) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  ${smartBanner("timer")}
   <title>${esc(p.title)}</title>
   <meta name="description" content="${esc(p.description)}" />
   <meta name="robots" content="index,follow" />
@@ -403,8 +404,8 @@ ${jsonLd(ld)}
       <h2 class="display">Snap the board. <span class="cyan">Start the clock.</span></h2>
       <p>SnapWOD turns any workout on the whiteboard into a timer: EMOM, AMRAP, For Time, intervals and multi-part sessions. Free on iPhone and Android.</p>
       <div class="badges">
-        <a href="${IOS_STORE_URL}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" loading="lazy" /></a>
-        <a href="${ANDROID_STORE_URL}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" loading="lazy" /></a>
+        <a href="${esc(iosStoreUrl("timer"))}" rel="noopener"><img src="../app-store-badge.svg" alt="Download on the App Store" width="138" height="46" loading="lazy" /></a>
+        <a href="${esc(androidStoreUrl("timer"))}" rel="noopener"><img src="../google-play-badge.svg" alt="Get it on Google Play" width="155" height="46" loading="lazy" /></a>
       </div>
     </section>
   </main>
